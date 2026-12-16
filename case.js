@@ -5,7 +5,8 @@
   const $$=s=>Array.from(document.querySelectorAll(s))
   const record=window.Study
   const {checkClaim,summarize}=window.Review
-  let zh=false,scene=0,route=0,example=0,proposed=record.claims[0].choice
+  const params=new URLSearchParams(location.search)
+  let zh=params.get('lang')==='zh',scene=0,route=0,example=0,proposed=record.claims[0].choice
   const t=(en,cn)=>zh?cn:en
   const metrics=summarize(record.pairs)
   const words={higher:['Higher','更高'],equal:['Equal','相同'],lower:['Lower','更低']}
@@ -134,12 +135,21 @@
     product();trace();compare();results()
   }
   $('#restore').onclick=()=>{proposed=record.claims[example].choice;compare()}
-  $('#language').onclick=()=>{zh=!zh;render()}
+  function syncAddress(){
+    if(!/^https?:$/.test(location.protocol))return
+    const url=new URL(location.href)
+    if(zh)url.searchParams.set('lang','zh')
+    else url.searchParams.delete('lang')
+    url.searchParams.delete('watch')
+    history.replaceState(history.state,'',url)
+  }
+  $('#language').onclick=()=>{zh=!zh;render();syncAddress()}
   const viewer=$('#viewer'),body=$('#viewer-body')
   $('#close').onclick=()=>viewer.close()
   viewer.addEventListener('close',()=>{
     const v=body.querySelector('video'); if(v)v.pause()
     body.replaceChildren()
+    syncAddress()
   })
   viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
   document.addEventListener('click',e=>{
@@ -154,9 +164,10 @@
     }
     $('#view-name').textContent=t(...(film?films[film]:titles[picture]))
     if(film){
-      element.src='media/'+film+'.mp4'
       if(film==='walkthrough')element.className='landscape'
       element.controls=true; element.muted=true; element.playsInline=true
+      element.autoplay=true
+      element.src='media/'+film+'.mp4'
       element.setAttribute('aria-label',$('#view-name').textContent)
     }else{
       element.src=file(picture);element.alt=t(...titles[picture])
@@ -165,4 +176,7 @@
     if(film)element.play().catch(()=>{})
   })
   render()
+  // Only open videos that already have a playback button on this page.
+  const requested=params.get('watch')
+  if(requested)$$('button[data-film]').find(b=>b.dataset.film===requested)?.click()
 })()
