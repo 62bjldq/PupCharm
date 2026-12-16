@@ -1,12 +1,23 @@
 # PupCharm · An AI care journal for dogs
 
-**Created, designed and built by [Niko (Dongqing) Li · @62bjldq](https://github.com/62bjldq)**
+**Independently designed and built by [Niko (Dongqing) Li · @62bjldq](https://github.com/62bjldq)**
 
-Keep your dog’s care plan and daily notes together. Ask what changed, then open the records behind the answer.
+Keep a care journal for your dog. Ask what changed. The AI agent can request earlier notes, and PupCharm checks the answer against its sources.
 
-**[Explore the interactive case study](https://62bjldq.github.io/PupCharm/)**　·　[▶ Watch the full walkthrough · 1:10](https://62bjldq.github.io/PupCharm/?watch=walkthrough)　·　[简体中文](README.zh-CN.md)
+**[Explore the AI Agent](https://62bjldq.github.io/PupCharm/#agent)**　·　[▶ Watch the walkthrough · 1:10](https://62bjldq.github.io/PupCharm/?watch=walkthrough)　·　[Product design](https://62bjldq.github.io/PupCharm/#product)　·　[简体中文](README.zh-CN.md)
 
 [![PupCharm. Max’s journal and an AI answer with citations. Select the cover to watch the full walkthrough.](media/cover.jpg)](https://62bjldq.github.io/PupCharm/?watch=walkthrough)
+
+## AI agent architecture
+
+The model can ask for earlier records. PupCharm supplies the evidence, checks dates and figures, and links each answer to its sources. The app handles missing records and urgent events locally.
+
+<picture>
+  <source media="(max-width: 800px)" srcset="media/agent-architecture-mobile.svg">
+  <img src="media/agent-architecture.svg" alt="The app routes questions and retrieves evidence. The local model can request history. The app verifies claims and cites sources. Missing records and urgent events take a local path." width="1120">
+</picture>
+
+[Explore five recorded paths](https://62bjldq.github.io/PupCharm/#agent) · [Follow a model decision](https://62bjldq.github.io/PupCharm/#recorded)
 
 ## What’s changed for my dog, and how do I know?
 
@@ -21,7 +32,15 @@ Owners can log what they notice, compare activity and sleep with their dog’s o
 | Distinguish plans from events | [Review a request to the sitter](media/plans.png) | Rescheduling a walk leaves completion unconfirmed. |
 | Prioritize urgent reports | Open a [dated summary for the vet](media/vet.png) | Routine suggestions pause. Population figures stay out of the handoff. |
 
-## When should the Agent read again?
+## Three design tradeoffs
+
+1. **Give each comparison its own reference**　The journal shows 30 active minutes on a rainy day. Max’s owner estimates 240 on a typical day. Asking for that estimate adds a step, but it keeps one quiet day from distorting the comparison with other dogs. [Compare the two baselines ↗](https://62bjldq.github.io/PupCharm/#comparison)
+
+2. **Let the agent request history**　Reading history every time is simpler. Letting the model choose reduced evidence reads from 11 to 9 across 12 paired scenarios. Model calls stayed at 12 per policy. The app still has to check for dated evidence whenever an answer describes a change. [Inspect the paired runs ↗](https://62bjldq.github.io/PupCharm/#evaluation)
+
+3. **Give the app the final check**　The model has fewer ways to answer when it must choose claims the app can check. In a separate run, the model classified 120 minutes as lower than 90. The app rejected the comparison and used a local result. [Try the failed comparison ↗](https://62bjldq.github.io/PupCharm/#model-error)
+
+## How does a question become a cited answer?
 
 **Retrieval-augmented generation (RAG) · local LLM · DuckDB**
 
@@ -83,7 +102,7 @@ The example uses three fixed situations and its own instructions. The full appli
 
 ## About the work
 
-**Niko (Dongqing) Li independently designed and built the application shown here.** His work includes interaction design, the data model, retrieval, Agent decisions, verification and evaluation. AI tools assisted with implementation, testing and documentation.
+Niko (Dongqing) Li designed the owner and sitter experience and built the data model, retrieval, agent decisions, verification and evaluation. AI tools assisted with implementation, testing and documentation.
 
 The application was presented as **PawPass** in a team course project. The original walkthrough appears here with the product name updated.
 

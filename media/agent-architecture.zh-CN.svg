@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="372" viewBox="0 0 1120 372" role="img" aria-labelledby="diagram-title diagram-desc" lang="zh-CN">
+<title id="diagram-title">PupCharm 的 Agent 架构</title>
+<desc id="diagram-desc">应用先判断能否本地处理，再检索资料。模型可请求补读历史，应用核对证据后显示引用。</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#183e33}
+.node{fill:#faf8ef}
+.choice .node{fill:#efce8d}
+.branch .node{fill:#1f473b;stroke:#7e9c88;stroke-width:1.5}
+.branch text{fill:#faf8ef}
+.tag{font-weight:700;letter-spacing:1.4px;fill:#476653}
+.choice .tag{fill:#64491b}
+.head{font-weight:650;letter-spacing:-.35px}
+.detail{fill:#385448}
+.choice .detail{fill:#344638}
+.branch .detail{fill:#e0e9de}
+.edge{stroke:#b5cebd;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+.optional{stroke-dasharray:5 4}
+#past:target ~ .past .node,#local:target ~ .local .node,#past:target ~ .shown .node,#direct:target ~ .shown .node{stroke:#f3ce85;stroke-width:3}
+#past:target ~ .edge.past,#local:target ~ .edge.local,#past:target ~ .edge.main,#direct:target ~ .edge.main{stroke:#f3ce85;stroke-width:3;stroke-dasharray:none;marker-end:url(#lit)}
+#local:target ~ .main,#local:target ~ .shown,#local:target ~ .past,#direct:target ~ .past,#direct:target ~ .local,#past:target ~ .local{opacity:.73}
+</style>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 8 4 0 8z" fill="#b5cebd"/></marker>
+<marker id="lit" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 8 4 0 8z" fill="#f3ce85"/></marker>
+</defs>
+<g id="past"/><g id="local"/><g id="direct"/>
+<rect width="1120" height="372" rx="10" fill="#14392f"/>
+<path class="edge main" d="M265 99h35"/>
+<path class="edge main" d="M542 99h35"/>
+<path class="edge main" d="M819 99h35"/>
+<path class="edge local" d="M144 174v48"/>
+<path class="edge past optional" d="M659 174v48"/>
+<path class="edge past optional" d="M738 224v-48"/>
+<path class="edge main" d="M975 174v48"/>
+<g transform="translate(26 26)" class="entry"><rect class="node" width="237" height="146" rx="7"/>
+<text x="18" y="31" class="tag" font-size="14">应用</text>
+<g transform="translate(195 13) scale(1)" fill="none" stroke="#183e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h10M7 12h6"/></g>
+<text x="18" y="69" class="head" font-size="21">判断如何处理</text>
+<text x="18" y="99" class="detail" font-size="17">查看问题类型和</text>
+<text x="18" y="123" class="detail" font-size="17">已有记录。</text>
+</g>
+<g transform="translate(303 26)" class="main"><rect class="node" width="237" height="146" rx="7"/>
+<text x="18" y="31" class="tag" font-size="14">检索</text>
+<g transform="translate(195 13) scale(1)" fill="none" stroke="#183e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-6-3h4"/></g>
+<text x="18" y="69" class="head" font-size="21">查找依据</text>
+<text x="18" y="99" class="detail" font-size="17">从日记、护理资料或</text>
+<text x="18" y="123" class="detail" font-size="17">群体统计里选取依据。</text>
+</g>
+<g transform="translate(580 26)" class="main choice"><rect class="node" width="237" height="146" rx="7"/>
+<text x="18" y="31" class="tag" font-size="14">本地模型</text>
+<g transform="translate(195 13) scale(1)" fill="none" stroke="#183e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v5a5 5 0 0 0 5 5h4M6 15v-4a5 5 0 0 1 5-5h4"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="17" r="3"/></g>
+<text x="18" y="69" class="head" font-size="21">选择证据</text>
+<text x="18" y="99" class="detail" font-size="17">使用现有资料，</text>
+<text x="18" y="123" class="detail" font-size="17">或请求补读历史。</text>
+</g>
+<g transform="translate(857 26)" class="main"><rect class="node" width="237" height="146" rx="7"/>
+<text x="18" y="31" class="tag" font-size="14">应用</text>
+<g transform="translate(195 13) scale(1)" fill="none" stroke="#183e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Zm-4 10 3 3 5-6"/></g>
+<text x="18" y="69" class="head" font-size="21">核对回答</text>
+<text x="18" y="99" class="detail" font-size="17">核对日期、数值</text>
+<text x="18" y="123" class="detail" font-size="17">和引用来源。</text>
+</g>
+<g transform="translate(26 226)" class="branch local"><rect class="node" width="434" height="120" rx="7"/>
+<text x="18" y="38" class="head" font-size="20">本地处理</text>
+<text x="18" y="68" class="detail" font-size="17">说明缺少哪些记录，或提示紧急情况。</text>
+<text x="18" y="92" class="detail" font-size="17">这两种情形都无需调用模型。</text>
+</g>
+<g transform="translate(506 226)" class="branch past"><rect class="node" width="311" height="120" rx="7"/>
+<text x="18" y="38" class="head" font-size="20">带日期的历史记录</text>
+<text x="18" y="68" class="detail" font-size="17">模型提出请求后，</text>
+<text x="18" y="92" class="detail" font-size="17">应用返回更早的记录。</text>
+</g>
+<g transform="translate(857 226)" class="branch shown"><rect class="node" width="237" height="120" rx="7"/>
+<text x="18" y="38" class="head" font-size="20">带引用的回答</text>
+<text x="18" y="68" class="detail" font-size="17">主人可以点开引用，</text>
+<text x="18" y="92" class="detail" font-size="17">查看对应的原始记录。</text>
+</g>
+</svg>

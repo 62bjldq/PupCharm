@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#15392f">
 <meta name="author" content="Niko (Dongqing) Li">
 <title>PupCharm · An AI care journal for dogs · Niko (Dongqing) Li</title>
-<meta name="description" content="Keep a dog’s care notes in one place and check the records behind each AI answer. A product by Niko (Dongqing) Li.">
+<meta name="description" content="An AI care journal for dogs, independently designed and built by Niko (Dongqing) Li. The agent can request earlier records. PupCharm checks claims and citations before showing an answer.">
 <link rel="stylesheet" href="case.css">
 </head>
 <body>
@@ -14,16 +14,20 @@
 <div class="top" id="top">
 <header class="wrap">
 <a class="mark" href="#top"><span aria-hidden="true">NL</span>Niko (Dongqing) Li</a>
-<nav><a href="#product" data-zh="产品设计">Product</a><a href="#agent" data-zh="Agent 与检索">AI &amp; Agent</a><a href="#evaluation" data-zh="评测">Evaluation</a></nav>
+<nav><a href="#product" data-zh="产品设计">Product</a><a href="#agent" data-zh="Agent 架构">AI Agent</a><a href="#evaluation" data-zh="评测">Evaluation</a></nav>
 <button id="language" lang="zh-CN">中文</button>
 </header>
 <div class="wrap hero">
 <div class="intro">
 <div class="kicker"><i></i><span data-zh="狗狗的 AI 照护日记">An AI care journal for dogs</span></div>
 <h1>Pup<em>Charm</em></h1>
-<p class="pitch" data-zh="把狗狗的照护计划和每天的观察记在一起。问问 AI 最近有什么变化，点开回答就能看到依据。">Keep your dog’s care plan and daily notes together. Ask what changed, then open the records behind the answer.</p>
-<p class="author"><b>Niko (Dongqing) Li</b><a href="https://github.com/62bjldq" target="_blank" rel="noopener noreferrer">@62bjldq ↗</a><br><span data-zh="创建者 · 产品与交互设计 · 全栈开发 · Agent 系统">Creator · Product design · Full-stack &amp; Agent engineering</span></p>
-<div class="actions"><button class="cta" data-film="walkthrough"><svg viewBox="0 0 20 20" width="19" aria-hidden="true"><path d="M5 2.8v14.4l12-7.2z" fill="currentColor"/></svg><span data-zh="看完整演示">Watch the walkthrough</span><small>1:10</small></button><a href="#agent"><span data-zh="跟踪一次回答">Trace an answer</span> ↓</a></div>
+<p class="pitch" data-zh="记录狗狗的日常，问问最近有什么变化。AI Agent 可以按需调取过去的日记，PupCharm 会核对回答和引用。">Keep a care journal for your dog. Ask what changed. The AI agent can request earlier notes, and PupCharm checks the answer against its sources.</p>
+<div class="author">
+<p class="credit" lang="en">Independently designed and built by <b>Niko (Dongqing) Li</b></p>
+<p class="credit" lang="zh-CN">由 <b>Niko (Dongqing) Li</b> 独立设计并开发</p>
+<p class="expertise"><span data-zh="产品设计 · 全栈开发 · AI 与 Agent 系统">Product design · Full-stack engineering · AI agents</span> <a href="https://github.com/62bjldq" target="_blank" rel="noopener noreferrer">@62bjldq ↗</a></p>
+</div>
+<div class="actions"><button class="cta" data-film="walkthrough"><svg viewBox="0 0 20 20" width="19" aria-hidden="true"><path d="M5 2.8v14.4l12-7.2z" fill="currentColor"/></svg><span data-zh="看完整演示">Watch the walkthrough</span><small>1:10</small></button><a class="agent-cta" href="#agent"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 15V9a3 3 0 0 1 3-3h6M6 8v4a5 5 0 0 0 5 5h4"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="17" r="3"/></svg><span data-zh="探索 AI Agent">Explore the AI Agent</span></a></div>
 </div>
 <div class="twins">
 <svg class="orbits" aria-hidden="true" viewBox="0 0 620 635"><g fill="none" stroke="currentColor" stroke-width=".9"><circle cx="315" cy="330" r="291"/><circle cx="315" cy="330" r="257" stroke-dasharray="4 6"/><path d="M8 440Q320 145 604 186M60 507Q335 168 612 251"/></g></svg>
@@ -45,14 +49,50 @@
 </div>
 <div class="stage"><button class="shot" id="scene"><img id="scene-img" src="media/note.png" alt="PupCharm"></button><span class="cap" id="scene-cap"></span></div>
 </div>
+<section id="tradeoffs" aria-labelledby="trade-title">
+<div class="kicker"><i></i><span data-zh="设计取舍">Design tradeoffs</span></div>
+<h2 id="trade-title" data-zh="哪些判断该交给 AI？">What should the agent decide?</h2>
+<ol class="choices-list">
+<li>
+<span aria-hidden="true" class="idx">01</span>
+<h3 data-zh="把今天的变化和平时的习惯分开">Give each comparison its own reference</h3>
+<div><p data-zh="雨天的活动记录是 30 分钟，主人估计 Max 平时每天活动 240 分钟。主人需要多填一个数，才能分别回答两个问题。今天和过去相比怎么样？平时的习惯和同类犬相比怎么样？">The journal shows 30 active minutes on a rainy day. Max’s owner estimates 240 on a typical day. Asking for that estimate adds a step, but it keeps one quiet day from distorting the comparison with other dogs.</p>
+<a href="#comparison"><span data-zh="查看两组参照">Compare the two baselines</span> ↓</a></div>
+</li>
+<li>
+<span aria-hidden="true" class="idx">02</span>
+<h3 data-zh="让 Agent 按需补读历史">Let the agent request history</h3>
+<div><p data-zh="每次都读历史，实现起来更简单。让模型按需选择后，12 个配对情景的证据读取从 11 次降到 9 次，模型调用次数相同。程序还要核对每个关于变化的判断，确保它有带日期的记录支持。">Reading history every time is simpler. Letting the model choose reduced evidence reads from 11 to 9 across 12 paired scenarios. Model calls stayed at 12 per policy. The app still has to check for dated evidence whenever an answer describes a change.</p>
+<a href="#evaluation"><span data-zh="核对两种策略">Inspect the paired runs</span> ↓</a></div>
+</li>
+<li>
+<span aria-hidden="true" class="idx">03</span>
+<h3 data-zh="让程序核对模型的判断">Give the app the final check</h3>
+<div><p data-zh="只允许采用程序能核对的判断，会限制模型自由作答的范围。另一次运行中，模型把 120 分钟判断为低于 90 分钟。程序拒绝了这个判断，改用本地结果。">The model has fewer ways to answer when it must choose claims the app can check. In a separate run, the model classified 120 minutes as lower than 90. The app rejected the comparison and used a local result.</p>
+<a href="#model-error"><span data-zh="亲手核验这次误判">Try the failed comparison</span> ↓</a></div>
+</li>
+</ol>
 </section>
-<section class="tint" id="agent">
+</section>
+<section class="tint" id="agent" aria-labelledby="agent-title">
 <div class="wrap chapter">
-<div class="kicker"><i></i><span data-zh="AI 系统　 /　 运行记录回放">AI system　 /　 Recorded decisions</span></div>
-<div class="split"><h2 data-zh="一次回答，怎样用到证据？">How does a question<br>become a cited answer?</h2>
-<p data-zh="2026 年 12 月 16 日，本机 Qwen 2.5 7B 在模拟日记上运行。切换问题，查看程序先读什么、模型何时追加历史、何时在本地结束。此页回放已记录结果。">Recorded December 16, 2026 with Qwen 2.5 7B on Max’s sample journal. Pick a question to inspect the first read, the model’s choice and the checks before display. This page replays the run.</p></div>
-<div class="tabs" id="routes"></div>
-<article class="trace">
+<div class="kicker"><i></i><span data-zh="AI Agent 架构">AI agent architecture</span></div>
+<div class="split">
+<h2 id="agent-title" data-zh="回答这个问题，需要回看历史吗？">When does the agent need another record?</h2>
+<p data-zh="PupCharm 先判断能否在本地处理问题。需要模型时，应用先检索资料，模型再决定是否补读历史。最后由程序核对日期、数值和引用。">PupCharm handles some questions locally. For others, the app retrieves the first sources and the model decides whether to request older entries. The app checks dates, figures and citations before displaying an answer.</p>
+</div>
+<div class="map-controls">
+<div class="tabs" id="routes" role="group" aria-label="Recorded questions"></div>
+</div>
+<figure class="agent-map">
+<picture>
+<source id="map-compact" media="(max-width: 800px)" srcset="media/agent-architecture-mobile.svg">
+<img id="map-image" src="media/agent-architecture.svg" width="1120" height="372" alt="The app routes questions, retrieves evidence and checks model choices. The model can request history. Missing records and urgent reports take a local path.">
+</picture>
+<figcaption><span id="route-caption" aria-live="polite"></span><a href="#recorded"><span data-zh="看决策过程">See the decisions</span> ↓</a></figcaption>
+</figure>
+<p class="run-note" data-zh="下方回放 2026 年 12 月 16 日本机 Qwen 2.5 7B 的运行记录。切换问题只会显示相应的记录。">Recorded with local Qwen 2.5 7B on December 16, 2026. Selecting a question replays the recorded decisions.</p>
+<article class="trace" id="recorded">
 <div class="trace-copy" aria-live="polite"><div class="label" id="route-name"></div><h3 id="question"></h3>
 <ol id="steps"></ol><div id="stats"></div></div>
 <div class="stage"><button class="shot" id="example"><img id="example-img" src="media/answer.png" alt="PupCharm"></button><p id="example-cap" class="cap"></p></div>
@@ -62,6 +102,7 @@
 </div>
 </section>
 <section class="wrap chapter" id="comparison">
+<span id="model-error" aria-hidden="true"></span>
 <div class="kicker"><i></i><span data-zh="判断核对　 /　 个人历史和群体参考">Decision check　 /　 Personal history &amp; population data</span></div>
 <div class="split">
 <h2 data-zh="雨天减少了活动，平时仍高于同类犬。">One rainy day.<br>Two valid comparisons.</h2>
@@ -90,7 +131,7 @@
 </div></section>
 </main>
 <footer class="wrap"><h2>Niko (Dongqing) Li</h2>
-<p data-zh="Niko 独立设计并开发了这里展示的应用，负责交互设计、数据模型、Agent 架构与评测。AI 工具辅助了实现、测试和文档。">Niko independently designed and built the application shown here, including the interface, data model, Agent architecture and evaluation. AI tools assisted with implementation, testing and documentation.</p>
+<p data-zh="Niko 独立设计并开发了这里展示的应用，负责交互设计、数据模型、Agent 架构与评测。AI 工具辅助了实现、测试和文档。">Niko independently designed and built this application, including the interface, data model, agent architecture and evaluation. AI tools assisted with implementation, testing and documentation.</p>
 <p class="origin" data-zh="这套应用曾以 PawPass 的名称在小组课程项目中展示。完整演示沿用当时的录屏，画面中的产品名已更新。">The application was presented as PawPass in a team course project. The original walkthrough appears here with the product name updated.</p>
 <div><a href="https://github.com/62bjldq" target="_blank" rel="noopener noreferrer">@62bjldq ↗</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a><span>© 2026 Niko (Dongqing) Li. All rights reserved.</span></div></footer>
 <dialog id="viewer" aria-labelledby="view-name"><div class="overlaybar"><div id="view-name">PupCharm</div><button id="close" aria-label="Close">×</button></div><div id="viewer-body"></div></dialog>

@@ -6,7 +6,7 @@
   const record=window.Study
   const {checkClaim,summarize}=window.Review
   const params=new URLSearchParams(location.search)
-  let zh=params.get('lang')==='zh',scene=0,route=0,example=0,proposed=record.claims[0].choice
+  let zh=params.get('lang')==='zh',scene=0,route=1,example=0,proposed=record.claims[0].choice
   const t=(en,cn)=>zh?cn:en
   const metrics=summarize(record.pairs)
   const words={higher:['Higher','更高'],equal:['Equal','相同'],lower:['Lower','更低']}
@@ -77,9 +77,31 @@
     })
     showShot('#scene','#scene-cap',items[scene][0])
   }
+  // All views below replay the same public observations, without calling a model.
+  function showMap(row, name){
+    const local=row.route==='local'
+    const history=row.reads.includes('history')
+    const part=local?'local':history?'past':'direct'
+    const ext=(zh?'.zh-CN':'')+'.svg#'+part
+    $('#map-compact').srcset='media/agent-architecture-mobile'+ext
+    $('#map-image').src='media/agent-architecture'+ext
+    $('#map-image').alt=t(
+      'The app can respond locally or retrieve evidence. The model may request older records. The app checks claims and links the answer to sources.',
+      '应用可以在本地处理，也可以检索证据交给模型。模型可请求补读历史，应用核对判断并提供来源链接。')
+    $('#routes').setAttribute('aria-label',t('Recorded questions','切换已记录的问题'))
+    const captions={
+      'coat':t('Coat care uses the current review and a care guide. The model needs no earlier entries.','护理问题用到当前记录和护理资料，模型无需补读历史。'),
+      'coat-change':t('The model requested history. Entries from October 27 and November 3 support the comparison.','模型请求补读历史。10 月 27 日和 11 月 3 日的两条记录支持这次比较。'),
+      'survey':t('The model compared a typical day with survey data. The app checked the comparison.','模型将平时的活动量与调查数据比较，程序核对比较结果。'),
+      'no-appetite-note':t('No appetite note was available. The app reported the gap without calling the model.','没有相应的食欲记录。应用直接说明缺少依据，没有调用模型。'),
+      'urgent':t('An urgent report triggered a local handoff. The model received no request.','紧急报告触发了本地交接流程，没有调用模型。')
+    }
+    $('#route-caption').textContent=captions[name]
+  }
   function trace(){
     const list=paths(), [name,,photo,title,steps]=list[route]
     const r=record.pairs.find(x=>x.policy==='adaptive' && x.scenario===name)
+    showMap(r,name)
     selectButtons('#routes',list.map(x=>x[1]),route,i=>{route=i;trace()})
     $('#route-name').textContent=r.route==='local'?t('Local decision · no model request','本地决策 · 未请求模型'):t('Local Qwen · verified response','本地 Qwen · 回答核验通过')
     $('#question').textContent=title
@@ -175,7 +197,18 @@
     body.replaceChildren(element);viewer.showModal()
     if(film)element.play().catch(()=>{})
   })
+  function showComparisonFromLink(){
+    if(location.hash!=='#model-error' && location.hash!=='#comparison')return
+    example=location.hash==='#model-error'?2:0
+    proposed=record.claims[example].choice
+    compare()
+  }
+  window.addEventListener('hashchange',showComparisonFromLink)
+  $$('#tradeoffs a').forEach(a=>a.addEventListener('click',()=>{
+    if(a.hash===location.hash)showComparisonFromLink()
+  }))
   render()
+  showComparisonFromLink()
   // Only open videos that already have a playback button on this page.
   const requested=params.get('watch')
   if(requested)$$('button[data-film]').find(b=>b.dataset.film===requested)?.click()

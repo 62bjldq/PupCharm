@@ -1,12 +1,23 @@
 # PupCharm · 狗狗的 AI 照护日记
 
-**由 [Niko (Dongqing) Li · @62bjldq](https://github.com/62bjldq) 创建、设计并开发**
+**由 [Niko (Dongqing) Li · @62bjldq](https://github.com/62bjldq) 独立设计并开发**
 
-把狗狗的照护计划和每天的观察记在一起。问问 AI 最近有什么变化，点开回答就能看到依据。
+记录狗狗的日常，问问最近有什么变化。AI Agent 可以按需调取过去的日记，PupCharm 会核对回答和引用。
 
-**[打开交互展示](https://62bjldq.github.io/PupCharm/?lang=zh)**　·　[▶ 播放完整演示 · 1:10](https://62bjldq.github.io/PupCharm/?lang=zh&watch=walkthrough)　·　[English](README.md)
+**[探索 AI Agent](https://62bjldq.github.io/PupCharm/?lang=zh#agent)**　·　[▶ 播放完整演示 · 1:10](https://62bjldq.github.io/PupCharm/?lang=zh&watch=walkthrough)　·　[产品设计](https://62bjldq.github.io/PupCharm/?lang=zh#product)　·　[English](README.md)
 
 [![PupCharm 里的 Max 日记与带引用的回答，点封面播放完整演示](media/cover.jpg)](https://62bjldq.github.io/PupCharm/?lang=zh&watch=walkthrough)
+
+## AI Agent 架构
+
+模型可以决定是否补读历史。PupCharm 负责提供资料、核对日期和数值，并把回答连回可查的来源。没有相应记录或遇到紧急情况时，应用直接在本地处理。
+
+<picture>
+  <source media="(max-width: 800px)" srcset="media/agent-architecture-mobile.zh-CN.svg">
+  <img src="media/agent-architecture.zh-CN.svg" alt="PupCharm 先判断如何处理，再检索资料。模型可请求补读历史，应用核对回答和引用。缺少记录或遇到紧急情况时在本地处理。" width="1120">
+</picture>
+
+[切换五个问题，查看各自走过的路径](https://62bjldq.github.io/PupCharm/?lang=zh#agent) · [查看决策回放](https://62bjldq.github.io/PupCharm/?lang=zh#recorded)
 
 ## 狗狗最近有什么变化？依据是什么？
 
@@ -14,12 +25,20 @@
 
 - **记录观察**　主人点选[吃得少](media/note.png)，留下[带日期的记录](media/entry.png)，原因可以留空。
 - **对照狗狗自己的历史**　回看[七晚睡眠](media/sleep.png)或[每天的活动](media/activity.png)，看看这一天与平时有什么不同。
-- **核对回答**　[点开引用](media/sources.png)，查看 AI 依据了哪些日记和护理资料。
+- **核对回答**　[点开引用](media/sources.png)，查看 AI 引用了哪些日记和护理资料。
 - **修正单日记录**　[修改雨天的日记](media/editor.png)，此前读数和主人对平时活动量的估计保持不变。
 - **分清计划和实际发生的事**　[调整散步计划](media/plans.png)后，这次散步仍需确认是否完成。
 - **优先处理紧急情况**　常规建议暂停，[兽医摘要](media/vet.png)保留狗狗自身的记录和日期，不带入群体统计。
 
-## Agent 如何决定要不要多读一次
+## 三项设计取舍
+
+1. **把今天的变化和平时的习惯分开**　雨天的活动记录是 30 分钟，主人估计 Max 平时每天活动 240 分钟。主人需要多填一个数，才能分别回答两个问题。今天和过去相比怎么样？平时的习惯和同类犬相比怎么样？ [查看两组参照 ↗](https://62bjldq.github.io/PupCharm/?lang=zh#comparison)
+
+2. **让 Agent 按需补读历史**　每次都读历史，实现起来更简单。让模型按需选择后，12 个配对情景的证据读取从 11 次降到 9 次，模型调用次数相同。程序还要核对每个关于变化的判断，确保它有带日期的记录支持。 [核对两种策略 ↗](https://62bjldq.github.io/PupCharm/?lang=zh#evaluation)
+
+3. **让程序核对模型的判断**　只允许采用程序能核对的判断，会限制模型自由作答的范围。另一次运行中，模型把 120 分钟判断为低于 90 分钟。程序拒绝了这个判断，改用本地结果。 [亲手核验这次误判 ↗](https://62bjldq.github.io/PupCharm/?lang=zh#model-error)
+
+## 回答里的引用从哪里来？
 
 [![本机模型回答毛发护理问题的过程](media/trace.jpg)](https://62bjldq.github.io/PupCharm/?lang=zh&watch=cited-answer)
 
@@ -59,7 +78,7 @@ node checks/walk.cjs
 
 ## 关于这件作品
 
-**Niko (Dongqing) Li 独立设计并开发了这里展示的应用。** 他的工作涵盖交互设计、数据模型、检索、Agent 决策、核验与评测。AI 工具辅助了实现、测试和文档。
+Niko (Dongqing) Li 负责主人和照护人的交互设计、数据模型、检索、Agent 决策、核验与评测。AI 工具辅助了实现、测试和文档。
 
 这套应用曾以 **PawPass** 的名称在小组课程项目中展示。完整演示沿用当时的录屏，画面中的产品名已更新。
 
