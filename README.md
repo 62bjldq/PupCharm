@@ -4,9 +4,9 @@
 
 Keep your dog’s care plan and daily notes together. Ask what changed, then open the records behind the answer.
 
-[![PupCharm. Max’s journal and an AI answer with citations. Select the cover to watch the full walkthrough.](media/cover.jpg)](media/walkthrough.mp4)
+**[Explore the interactive case study](https://62bjldq.github.io/PupCharm/)**　·　[▶ Watch the full walkthrough · 1:10](https://62bjldq.github.io/PupCharm/?watch=walkthrough)　·　[简体中文](README.zh-CN.md)
 
-**[▶ Watch the full walkthrough · 1:10](media/walkthrough.mp4)**　·　[Download the interactive case study (ZIP)](https://github.com/62bjldq/PupCharm/archive/refs/heads/main.zip)　·　[简体中文](README.zh-CN.md)
+[![PupCharm. Max’s journal and an AI answer with citations. Select the cover to watch the full walkthrough.](media/cover.jpg)](https://62bjldq.github.io/PupCharm/?watch=walkthrough)
 
 ## What’s changed for my dog, and how do I know?
 
@@ -29,13 +29,13 @@ A session keeps Max’s journal in an in-memory DuckDB database. A correction su
 
 “How can I make Max’s coat shinier?” and “How has Max’s coat changed?” start with the same care library. Only the second question requires two dated observations. The app selects the initial evidence. The local model can request an additional read, choose supported content or abstain. The app checks the resulting claims and citations before showing an answer.
 
-[![A replay of one verified local Qwen answer, with two model calls, one evidence read and two source links.](media/trace.jpg)](media/cited-answer.mp4)
+[![A replay of one verified local Qwen answer, with two model calls, one evidence read and two source links.](media/trace.jpg)](https://62bjldq.github.io/PupCharm/?watch=cited-answer)
 
-[▶ Watch the cited answer · 0:15](media/cited-answer.mp4) · [See the weekly checks](media/weekly.png) · [Open the answer](media/answer.png) · [Inspect the cited records](media/sources.png) · [Inspect the verification code](checks/review.js)
+[▶ Watch the cited answer · 0:15](https://62bjldq.github.io/PupCharm/?watch=cited-answer) · [See the weekly checks](media/weekly.png) · [Open the answer](media/answer.png) · [Inspect the cited records](media/sources.png) · [Inspect the verification code](checks/review.js)
 
 ## How can Max have a quieter day and a more active routine?
 
-The app keeps the questions separate. During the [recorded local model run · 0:22](media/two-comparisons.mp4), it checked each comparison before rendering [one answer with three references](media/dual.png).
+The app keeps the questions separate. During the [recorded local model run · 0:22](https://62bjldq.github.io/PupCharm/?watch=two-comparisons), it checked each comparison before rendering [one answer with three references](media/dual.png).
 
 | Input | Reference | Checked result |
 |---|---|---|
@@ -63,7 +63,7 @@ Direct sleep and coat questions accounted for the difference. Model calls stayed
 
 ## Inspect the work
 
-Extract the ZIP and open **[index.html](index.html)** in a browser for the bilingual case study, screen gallery and decision replay. It works offline. The videos show actual local model runs with a simulated journal.
+[Open the interactive case study](https://62bjldq.github.io/PupCharm/) to explore the screens, follow an Agent decision or check the recorded comparisons. For offline viewing, open `index.html` in a local copy. The videos show actual local model runs with a simulated journal.
 
 Run the independent checks with Node.js 24. No package installation is required.
 

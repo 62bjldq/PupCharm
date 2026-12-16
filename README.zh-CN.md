@@ -4,9 +4,9 @@
 
 把狗狗的照护计划和每天的观察记在一起。问问 AI 最近有什么变化，点开回答就能看到依据。
 
-[![PupCharm 里的 Max 日记与带引用的回答，点封面播放完整演示](media/cover.jpg)](media/walkthrough.mp4)
+**[打开交互展示](https://62bjldq.github.io/PupCharm/?lang=zh)**　·　[▶ 播放完整演示 · 1:10](https://62bjldq.github.io/PupCharm/?lang=zh&watch=walkthrough)　·　[English](README.md)
 
-**[▶ 播放完整演示 · 1:10](media/walkthrough.mp4)**　·　[下载交互案例（ZIP）](https://github.com/62bjldq/PupCharm/archive/refs/heads/main.zip)　·　[English](README.md)
+[![PupCharm 里的 Max 日记与带引用的回答，点封面播放完整演示](media/cover.jpg)](https://62bjldq.github.io/PupCharm/?lang=zh&watch=walkthrough)
 
 ## 狗狗最近有什么变化？依据是什么？
 
@@ -21,15 +21,15 @@
 
 ## Agent 如何决定要不要多读一次
 
-[![本机模型回答毛发护理问题的过程](media/trace.jpg)](media/cited-answer.mp4)
+[![本机模型回答毛发护理问题的过程](media/trace.jpg)](https://62bjldq.github.io/PupCharm/?lang=zh&watch=cited-answer)
 
-[▶ 观看问答与引用 · 0:15](media/cited-answer.mp4) · [查看核验代码](checks/review.js)
+[▶ 观看问答与引用 · 0:15](https://62bjldq.github.io/PupCharm/?lang=zh&watch=cited-answer) · [查看核验代码](checks/review.js)
 
 系统在 DuckDB 内存会话中保存日记。RAG 对本次问题使用预存向量检索知识卡，其他措辞可以走本地文本匹配。
 
 同样是毛发问题，问「怎么办」时，检索知识卡并核对当前日记即可。问「变化了多少」时，模型请求了额外的历史资料，应用会核对日期与引用。缺少相应记录、问题无关或需要紧急分流时，程序可以在本地结束。
 
-[▶ 观看两组比较 · 0:22](media/two-comparisons.mp4) · [打开带三条引用的回答](media/dual.png)
+[▶ 观看两组比较 · 0:22](https://62bjldq.github.io/PupCharm/?lang=zh&watch=two-comparisons) · [打开带三条引用的回答](media/dual.png)
 
 当天活动 30 分钟，低于 Max 此前七天的平均 90 分钟。主人估计平常每天活动 240 分钟，高于 Dog Aging Project 同类犬调查中位数 120 分钟。两组参照各自核对，群体数值仅作背景。
 
@@ -39,7 +39,7 @@
 
 ## 亲手核对
 
-解压 ZIP 后，在浏览器打开 [index.html](index.html)，点右上角「中文」。这是可离线操作的记录回放。视频来自连接本机模型的真实演练，日记内容为模拟情景。
+[在线打开交互展示](https://62bjldq.github.io/PupCharm/?lang=zh)，查看产品界面、回放 Agent 决策或核对数值比较。离线查看时可打开本地副本里的 `index.html`。视频来自连接本机模型的真实演练，日记内容为模拟情景。
 
 用 Node.js 24 可运行独立检查，无需安装项目依赖。
 
