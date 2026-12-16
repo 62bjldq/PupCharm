@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:7b",
+  "example": "Walk schedule and completion",
+  "results": [
+    {
+      "scene": "planned",
+      "steps": [
+        "quote_plan"
+      ],
+      "source": "plan",
+      "statement": "Max has a walk scheduled for 19:30."
+    },
+    {
+      "scene": "missing",
+      "steps": [
+        "read_journal",
+        "unknown"
+      ],
+      "source": null,
+      "statement": "Completion is unconfirmed."
+    },
+    {
+      "scene": "recorded",
+      "steps": [
+        "read_journal",
+        "cite_walk"
+      ],
+      "source": "log",
+      "statement": "The sitter recorded that Max finished the evening walk at 19:58."
+    }
+  ]
+}

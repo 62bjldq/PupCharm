@@ -1,0 +1,90 @@
+# PupCharm · An AI care journal for dogs
+
+**Created, designed and built by [Niko (Dongqing) Li · @62bjldq](https://github.com/62bjldq)**
+
+Keep your dog’s care plan and daily notes together. Ask what changed, then open the records behind the answer.
+
+[![PupCharm. Max’s journal and an AI answer with citations. Select the cover to watch the full walkthrough.](media/cover.jpg)](media/walkthrough.mp4)
+
+**[▶ Watch the full walkthrough · 1:10](media/walkthrough.mp4)**　·　[Download the interactive case study (ZIP)](https://github.com/62bjldq/PupCharm/archive/refs/heads/main.zip)　·　[简体中文](README.zh-CN.md)
+
+## What’s changed for my dog, and how do I know?
+
+Owners can log what they notice, compare activity and sleep with their dog’s own history, and open the dated records behind an AI answer. When the journal lacks evidence, PupCharm tells them what’s missing.
+
+| Design decision | What the owner can do | Why it matters |
+|---|---|---|
+| Record an observation | Log [“Ate less”](media/note.png) | The [dated note](media/entry.png) preserves what the owner saw without assuming a cause. |
+| Compare with the dog’s own history | Inspect [seven nights of sleep](media/sleep.png) or [daily activity](media/activity.png) | A change can be read in the context of this dog’s usual pattern. |
+| Make an answer easy to check | [Follow a citation](media/sources.png) | The owner can check which observations and care guidance support the answer. |
+| Keep a correction local to one day | [Revise a rainy day](media/editor.png) | Earlier readings and the owner’s estimate of a typical day stay intact. |
+| Distinguish plans from events | [Review a request to the sitter](media/plans.png) | Rescheduling a walk leaves completion unconfirmed. |
+| Prioritize urgent reports | Open a [dated summary for the vet](media/vet.png) | Routine suggestions pause. Population figures stay out of the handoff. |
+
+## When should the Agent read again?
+
+**Retrieval-augmented generation (RAG) · local LLM · DuckDB**
+
+A session keeps Max’s journal in an in-memory DuckDB database. A correction survives a page reload within that session. In the recorded coat question, a stored question vector retrieves a guidance card. Unfamiliar wording uses local text matching, which limits semantic coverage.
+
+“How can I make Max’s coat shinier?” and “How has Max’s coat changed?” start with the same care library. Only the second question requires two dated observations. The app selects the initial evidence. The local model can request an additional read, choose supported content or abstain. The app checks the resulting claims and citations before showing an answer.
+
+[![A replay of one verified local Qwen answer, with two model calls, one evidence read and two source links.](media/trace.jpg)](media/cited-answer.mp4)
+
+[▶ Watch the cited answer · 0:15](media/cited-answer.mp4) · [See the weekly checks](media/weekly.png) · [Open the answer](media/answer.png) · [Inspect the cited records](media/sources.png) · [Inspect the verification code](checks/review.js)
+
+## How can Max have a quieter day and a more active routine?
+
+The app keeps the questions separate. During the [recorded local model run · 0:22](media/two-comparisons.mp4), it checked each comparison before rendering [one answer with three references](media/dual.png).
+
+| Input | Reference | Checked result |
+|---|---|---|
+| [30 min of recorded activity](media/activity.png) | 90 min, Max’s earlier seven-day mean | Lower |
+| [240 min on a typical day](media/routine.png) | 120 min, the [Dog Aging Project](https://dogagingproject.org/open_data_access) survey median | Higher |
+
+A separate run exposed an error. Asked about two comparisons together, the model classified **120 minutes as lower than 90**. The service rejected that choice and displayed a local answer. The interactive case study lets readers try the arithmetic check themselves.
+
+[![Inspect a model error and try a different comparison](media/error-review.png)](media/error-review.png)
+
+## What changed when history became optional?
+
+On December 16, 2026, local Qwen 2.5 7B ran the same 12 scenarios under two policies. The fixed strategy reads extra history for eligible questions. The adaptive strategy lets the model decide when it needs that history.
+
+| Measure | Fixed | Adaptive |
+|---|---:|---:|
+| Expected behaviors | 12 / 12 | 12 / 12 |
+| Verified model answers | 6 | 6 |
+| Cases handled locally | 6 | 6 |
+| Model calls | 12 | 12 |
+| Logical evidence reads | 11 | 9 |
+| History reads | 5 | 3 |
+
+Direct sleep and coat questions accounted for the difference. Model calls stayed equal. This small evaluation measured behavior and tool use. It cannot establish general accuracy, clinical effectiveness, cost or speed. [Inspect the paired observations.](evidence/record.js)
+
+## Inspect the work
+
+Extract the ZIP and open **[index.html](index.html)** in a browser for the bilingual case study, screen gallery and decision replay. It works offline. The videos show actual local model runs with a simulated journal.
+
+Run the independent checks with Node.js 24. No package installation is required.
+
+```sh
+node --test checks/review.test.cjs checks/walk.test.cjs
+```
+
+For a small live experiment, use a local Ollama service with `qwen2.5:7b` already installed. The [walk example](checks/walk.cjs) asks whether a scheduled walk happened. The model chooses whether to read the log. The reviewer rejects an unsupported completion. [See the captured responses](evidence/walk.json).
+
+In the first version of this isolated experiment, Qwen tried to use the plan as proof of completion. The check rejected the choice. Separating source selection from the final claim let the model distinguish an empty journal from a confirmed walk in two consecutive runs.
+
+```sh
+node checks/walk.cjs
+```
+
+The example uses three fixed situations and its own instructions. The full application, scoring implementation, device integration and original knowledge base are outside this repository.
+
+## About the work
+
+**Niko (Dongqing) Li independently designed and built the application shown here.** His work includes interaction design, the data model, retrieval, Agent decisions, verification and evaluation. AI tools assisted with implementation, testing and documentation.
+
+The application was presented as **PawPass** in a team course project. The original walkthrough appears here with the product name updated.
+
+**© 2026 Niko (Dongqing) Li. All rights reserved.** [Use and attribution](NOTICE.md) · [Citation](CITATION.cff)

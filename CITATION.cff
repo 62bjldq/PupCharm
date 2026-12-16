@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please credit Niko (Dongqing) Li when referring to this product case study."
+title: "PupCharm · An AI care journal for dogs"
+type: software
+authors:
+  - family-names: "Li"
+    given-names: "Niko (Dongqing)"
+    website: "https://github.com/62bjldq"
